@@ -35,7 +35,7 @@
 
   <div class="legal-body">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: 7 June 2026 &middot; Last updated: 1 November 2026</p>
+    <p class="meta">Effective date: 7 June 2026 &middot; Last updated: 12 December 2026</p>
 
     <p>This Privacy Policy explains how the browser extensions published by <strong>Wisplo</strong> ("Wisplo", "we", "us") handle information. Wisplo is operated by <strong>Sanjaya Thilakabandara, trading as Wisplo</strong>, based in Sweden. You can contact us at <strong>wisplo.support@gmail.com</strong>.</p>
 
@@ -94,24 +94,23 @@
         <ul>
           <li><strong>Free-tier counter</strong> - a small number that tracks how many free deletions you have used (the free plan allows up to 5 deletions).</li>
           <li><strong>Your speed preference</strong> - whether you've chosen Careful, Normal or Fast.</li>
-          <li><strong>License key</strong> - if you've upgraded to Pro, your license key string is stored so the extension knows you're a paying customer.</li>
+          <li><strong>License key</strong> - if you've upgraded to Pro, your license key string is stored so the extension knows you're a paying customer, together with when you activated it and when it was last checked. The key is re-checked with Dodo Payments about once a week, so a refunded key stops unlocking Pro.</li>
           <li><strong>Per-item deletion history</strong> - a local record of each review you deleted: the place name shown on the card, the date you deleted it, the speed setting you used, and (when available) a link back to that place on Google Maps. Kept on your device only and capped at the most recent 100 entries.</li>
-          <li><strong>Rating-prompt flag</strong> - a yes/no value recording that you've already clicked through to rate Mapwand, so it doesn't ask again.</li>
+          <li><strong>Rating-prompt state</strong> - whether you've already clicked through to rate Mapwand, how many times you chose "Not now", and the date until which it waits before asking again. It asks at most a few times and never again after you've rated.</li>
           <li><strong>Time-filter choice</strong> - which reviews you last chose to delete (for example "older than 2 years"), so the popup remembers it.</li>
           <li><strong>Current run state</strong> - progress of a deletion run in progress, its last result, and the last count of your reviews (how many there are and how many match your filter - numbers only, no review content), held in Chrome's session storage so the popup can be closed and reopened. Cleared when the browser closes.</li>
         </ul>
         <p>When you install Mapwand it opens a getting-started page on wisplo.github.io, and when you uninstall it Chrome opens a short feedback page there. These are ordinary web pages: the extension sends no data with them, and feedback is only ever sent if you choose to email us.</p>
-        <p>Mapwand's in-page component runs on <code>www.google.com/maps/*</code> and <code>maps.google.com/*</code> only. It locates the contribution cards on your "Your contributions" page, counts them, reads the date Google shows on each review (for example "3 years ago") when you choose a time filter, and clicks the same delete menu you would click yourself. Those dates are only used on the spot to decide which reviews match - they are never stored or sent. It never reads, copies or transmits any other content from the page.</p>
+        <p>Mapwand's in-page component runs on <code>www.google.com/maps/*</code> and <code>maps.google.com/*</code> only. It locates the contribution cards on your "Your contributions" page, counts them, reads the date Google shows on each review (for example "3 years ago") when it counts them, and clicks the same delete menu you would click yourself. Those dates are only used on the spot to decide which reviews match - they are never stored or sent. When it deletes a review, it saves the place name and link shown on that card to your deletion history on your device (above). It never reads, copies or transmits any other content from the page.</p>
 
         <h4>Where it's stored</h4>
-        <p>All data (free counter, speed preference, license key, deletion history, rating-prompt flag, time-filter choice) is stored using Chrome's <code>storage.local</code> on your device only; the current run state uses <code>storage.session</code>. Nothing is synced across devices, and uninstalling Mapwand deletes all of it.</p>
+        <p>All data (free counter, speed preference, license key and its activation and check dates, deletion history, rating-prompt state, time-filter choice) is stored using Chrome's <code>storage.local</code> on your device only; the current run state uses <code>storage.session</code>. Nothing is synced across devices, and uninstalling Mapwand deletes all of it.</p>
 
         <h4>Permissions and why</h4>
         <ul>
-          <li><code>storage</code> - to save your free-tier counter, speed preference, license key, per-item deletion history, rating-prompt flag and time-filter choice.</li>
-          <li><code>activeTab</code> - so the extension only acts on the Google Maps tab you have open when you click the popup.</li>
+          <li><code>storage</code> - to save your free-tier counter, speed preference, license key and its activation and check dates, per-item deletion history, rating-prompt state and time-filter choice.</li>
           <li>Host access to <code>www.google.com/maps/*</code> and <code>maps.google.com/*</code> - so the deletion content script can run on your Google Maps "Your contributions" page.</li>
-          <li>Host access to <code>live.dodopayments.com</code> and <code>checkout.dodopayments.com</code> - to open the Pro checkout page and validate your license key against Dodo's public licensing endpoint.</li>
+          <li>Host access to <code>live.dodopayments.com</code> - to validate your license key against Dodo's public licensing endpoint when you activate it, and to re-check it about once a week. The Pro checkout opens as a normal tab and needs no host access. Versions before 1.2.0 also asked for access to <code>checkout.dodopayments.com</code> and for the <code>activeTab</code> permission; 1.2.0 removed both, as neither was needed.</li>
         </ul>
       </div>
     </details>
@@ -178,6 +177,7 @@
       <li>We do <strong>not</strong> use your data for advertising, profiling, creditworthiness or any purpose unrelated to the extension's single purpose.</li>
       <li>We do <strong>not</strong> include analytics or tracking inside any of our extensions.</li>
     </ul>
+    <p>The use of information handled by Wisplo's extensions complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
 
     <h2 id="payments">3. Payments (Pro upgrades)</h2>
     <p>Optional Pro features in Mailwand, Mapwand and Chatwand are sold through <strong>Dodo Payments</strong>, which acts as the <strong>merchant of record</strong> for the transaction and processes your payment. If you choose to upgrade, Dodo Payments collects the information needed to process your payment and to comply with tax and legal obligations - typically your <strong>email address</strong>, <strong>billing/country information</strong> and <strong>payment-card details</strong>. <strong>We never receive or store your card details.</strong> We receive only confirmation of your paid status and a license key so the extension can unlock Pro features for you. Your use of checkout is subject to Dodo Payments' privacy policy:</p>
@@ -197,6 +197,7 @@
 
     <h2 id="changes">7. Changes to this policy</h2>
     <p>We may update this policy from time to time. We will update the "Last updated" date above and, for material changes, note them in each extension's store listing or release notes.</p>
+    <p>If an extension starts handling a new kind of information, or uses information in a new way, we update this policy before that version is released and say so in its release notes and store listing. We never use information an extension already holds for a new purpose without asking you first.</p>
 
     <h2 id="contact">8. Contact</h2>
     <p>Questions about this policy or your data: <strong>wisplo.support@gmail.com</strong>.</p>
