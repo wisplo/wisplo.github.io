@@ -142,9 +142,9 @@
           <li><code>contextMenus</code> - for the "Save as a Chatwand quick reply" right-click item on selected text.</li>
           <li><code>activeTab</code> - when you click the Chatwand icon, to read the address of the tab you are on, so the popup can offer "Use Chatwand on this site" for a site that is not supported yet. Nothing is read until you click.</li>
           <li><code>scripting</code> - to start Chatwand on a website you added, in the tab you are on and on later visits.</li>
-          <li>Optional access to other websites - requested only when you choose "Use Chatwand on this site" or add a site in Sites, through Chrome's own permission prompt, and only for that one site. Remove the site in Chatwand (or in Chrome's extension settings) and the access is removed.</li>
+          <li>Optional access to other websites - requested only when you choose "Use Chatwand on this site" or add a site in Sites, through Chrome's own permission prompt, and only for that one site. There Chatwand works only in the text box you are typing in, never in password fields. Remove the site in Chatwand (or in Chrome's extension settings) and the access is removed.</li>
           <li>Content-script access on the supported chat, social and support sites listed above - to add the reply picker, suggestions and <code>/shortcut</code> expansion to the message box you are typing in.</li>
-          <li>Host access to <code>live.dodopayments.com</code> - to activate and re-check your Pro license with our payment processor. This is Chatwand's only network request; it sends your license key and activation id, never your replies.</li>
+          <li>Host access to <code>live.dodopayments.com</code> - to activate and re-check your Pro license with our payment processor. This is Chatwand's only network request; it sends your license key, its activation id and a fixed device label ("Chatwand on Chrome"), never your replies. Like any web service, Dodo Payments also sees your IP address.</li>
         </ul>
       </div>
     </details>
@@ -190,10 +190,11 @@
     <ul>
       <li>Dodo Payments Privacy Policy - <a href="https://dodopayments.com/privacy-policy">https://dodopayments.com/privacy-policy</a></li>
     </ul>
+    <p><strong>Chatwand Pro</strong> is a subscription, monthly or yearly, that renews until you cancel it. Dodo Payments bills it and manages the subscription. When a subscription ends, Chatwand sees that at its next license check and works on the free plan, with all your replies kept.</p>
     <p><strong>PasteSentinel</strong> is currently free, with no paid tier and no payment integration of any kind. If that changes in the future, this policy will be updated first.</p>
 
     <h2 id="retention">4. Data retention and deletion</h2>
-    <p>Your data remains on your device until you delete it. You can delete individual items inside the relevant extension's UI, or remove everything by uninstalling the extension, which clears its stored data from your device. Mailwand additionally lets you export a backup of your templates at any time from its options page. To delete payment-related data held by our payment processor, contact us or see the Dodo Payments policy linked above.</p>
+    <p>Your data remains on your device until you delete it. You can delete individual items inside the relevant extension's UI, or remove everything by uninstalling the extension, which clears its stored data from your device. Chatwand also keeps a copy of your replies, saved details and license key in your own Chrome sync data when Chrome sync is on: uninstalling removes Chatwand's data from this computer, but that sync copy may remain in your Google account until you clear it in Chrome's sync settings, which is how your replies and Pro come back after a reinstall. Mailwand and Chatwand also let you export a backup of your templates or replies at any time. To delete payment-related data held by our payment processor, contact us or see the Dodo Payments policy linked above.</p>
 
     <h2 id="rights">5. Your rights</h2>
     <p>Because we (the developer) do not collect or hold your content on any server, you remain in direct control of it on your device. If you are in the EU/EEA (GDPR) or California (CCPA/CPRA), you have rights to access, correct, delete and port your personal data, and to object to certain processing. For data held by our extensions, you can exercise these rights directly inside each extension (view, edit, export, delete or uninstall). For payment data, please contact Dodo Payments or us at <strong>wisplo.support@gmail.com</strong>.</p>
