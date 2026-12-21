@@ -35,7 +35,7 @@
 
   <div class="legal-body">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: 7 June 2026 &middot; Last updated: 12 December 2026</p>
+    <p class="meta">Effective date: 7 June 2026 &middot; Last updated: 22 December 2026</p>
 
     <p>This Privacy Policy explains how the browser extensions published by <strong>Wisplo</strong> ("Wisplo", "we", "us") handle information. Wisplo is operated by <strong>Sanjaya Thilakabandara, trading as Wisplo</strong>, based in Sweden. You can contact us at <strong>wisplo.support@gmail.com</strong>.</p>
 
@@ -118,27 +118,33 @@
     <details class="product-detail" style="--detail-accent: var(--chatwand);">
       <summary><span class="mark mark--chatwand">Chatwand</span></summary>
       <div class="a">
+        <p class="meta">Updated for Chatwand 1.0.0 (December 2026).</p>
         <h4>Single purpose</h4>
-        <p>Chatwand is a chat-productivity tool. Its single purpose is to let you save and insert reusable quick replies and canned responses, with optional fill-in fields, within supported chat, social and support apps (LinkedIn, WhatsApp Web, Slack, X/Twitter, Instagram, Messenger, Facebook, YouTube, Telegram, Discord, Microsoft Teams, HubSpot, Google Chat, Reddit, Twitch, Tawk.to and Chatwoot).</p>
+        <p>Chatwand is a chat-productivity tool. Its single purpose is to let you save and insert reusable quick replies and canned responses, with optional fill-in fields, into the message box you are typing in on supported chat, social and support apps (LinkedIn, WhatsApp Web, Slack, X/Twitter, Instagram, Messenger, Facebook, YouTube, Telegram, Discord, Microsoft Teams, HubSpot, Google Chat, Reddit, Twitch, Tawk.to and Chatwoot) and on any other website you choose to add.</p>
 
         <h4>Information handled</h4>
         <ul>
-          <li><strong>Content you create</strong> - the quick replies, canned responses, folder names, shortcuts and fill-in field values you choose to save.</li>
-          <li><strong>Usage counters</strong> - a local count of how many times each quick reply has been used, so you can see which ones you rely on most.</li>
-          <li><strong>License key</strong> - if you've upgraded to Pro, your license key string is stored so the extension knows you're a paying customer.</li>
-          <li><strong>Your settings</strong> - such as your chosen hotkey and folder view.</li>
+          <li><strong>Content you create</strong> - your quick replies (name, text, shortcut, folder, pinned or not) and your saved details (for example "my name" or a booking link) that fill in matching fields.</li>
+          <li><strong>Usage counters</strong> - how many times and when each quick reply was last used, and a running total of replies and characters inserted, so the popup can sort your replies and show the typing time saved.</li>
+          <li><strong>Sites</strong> - the websites you added yourself and the sites where you turned Chatwand off.</li>
+          <li><strong>Your settings</strong> - suggestions on or off, the reply picker shortcut, the floating button, theme and colour.</li>
+          <li><strong>App state</strong> - a random identifier for this browser (so a synced copy is not read back by the computer that wrote it), the sync status, the storage layout version, whether you dismissed the rating request or the What's new note, and, for a moment, the text you right-clicked to save or a site you are adding.</li>
+          <li><strong>License key</strong> - if you upgraded to Pro: your license key, its activation id for this device, whether it is valid, when it was last checked and its product id.</li>
         </ul>
-        <p>Chatwand's in-page component watches the message box you are actively typing in for a <code>/shortcut</code> pattern or a palette selection, and inserts your chosen reply text into that box. This processing happens locally in your browser and is not recorded or sent anywhere by us. Chatwand does not read, copy or transmit the content of messages you receive, or any other page content beyond the compose box you are typing into.</p>
+        <p>Chatwand's in-page component watches only the message box you are actively typing in, for a <code>/shortcut</code>, a suggestion pick or a reply picker selection, and inserts your chosen reply into that box. It checks that the text arrived; if a site refuses it, the reply is copied to your clipboard so you can paste it. This happens locally in your browser and is not recorded or sent anywhere. Chatwand does not read, copy or transmit messages you receive or any other page content.</p>
 
         <h4>Where it's stored</h4>
-        <p>Quick replies, folders and settings are stored using Chrome's <code>storage.sync</code>, which keeps them on your device and, if you are signed into your browser with sync enabled, syncs them across your own browsers via your browser vendor (e.g., Google) under their privacy terms. Usage counters and your license key are stored using Chrome's <code>storage.local</code> on your device only.</p>
+        <p>Everything above is stored with Chrome's <code>storage.local</code> on your device. If you are signed in to Chrome with sync turned on, a copy of your quick replies and saved details is also kept in Chrome's <code>storage.sync</code> (in numbered pieces, up to 80 KB in total) so they follow you to your other computers, and your license key is kept there too so Pro survives a reinstall. Chrome sync is run by your browser vendor (Google) under its privacy terms; Wisplo never sees it. Chatwand 0.1.0 kept your replies only in <code>storage.sync</code>; 1.0 copies them to <code>storage.local</code> on update and leaves the old copy in place.</p>
 
         <h4>Permissions and why</h4>
         <ul>
-          <li><code>storage</code> - to save your quick replies, folders, usage counters, license key and settings.</li>
-          <li><code>contextMenus</code> - to add the "Save as quick reply" right-click menu item.</li>
-          <li>Content-script access on supported chat/social/support sites (LinkedIn, WhatsApp Web, Slack, X/Twitter, Instagram, Messenger, Facebook, YouTube, Telegram, Discord, Microsoft Teams, HubSpot, Google Chat, Reddit, Twitch, Tawk.to, Chatwoot) - so the extension can add the quick-pick palette and expand <code>/shortcut</code>s inside the message box you are typing in on those sites.</li>
-          <li>Host access to <code>dodopayments.com</code> - to validate your Pro license with our payment processor.</li>
+          <li><code>storage</code> - to save your quick replies, saved details, counters, settings, sites and license key.</li>
+          <li><code>contextMenus</code> - for the "Save as a Chatwand quick reply" right-click item on selected text.</li>
+          <li><code>activeTab</code> - when you click the Chatwand icon, to read the address of the tab you are on, so the popup can offer "Use Chatwand on this site" for a site that is not supported yet. Nothing is read until you click.</li>
+          <li><code>scripting</code> - to start Chatwand on a website you added, in the tab you are on and on later visits.</li>
+          <li>Optional access to other websites - requested only when you choose "Use Chatwand on this site" or add a site in Sites, through Chrome's own permission prompt, and only for that one site. Remove the site in Chatwand (or in Chrome's extension settings) and the access is removed.</li>
+          <li>Content-script access on the supported chat, social and support sites listed above - to add the reply picker, suggestions and <code>/shortcut</code> expansion to the message box you are typing in.</li>
+          <li>Host access to <code>live.dodopayments.com</code> - to activate and re-check your Pro license with our payment processor. This is Chatwand's only network request; it sends your license key and activation id, never your replies.</li>
         </ul>
       </div>
     </details>
