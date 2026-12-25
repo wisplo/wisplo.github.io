@@ -29,6 +29,8 @@
   --chatwand-soft: #fff3ea;
   --pastesentinel: #9f1239;
   --pastesentinel-soft: #fdf2f4;
+  --vehicle-price: #4338ca;
+  --vehicle-price-soft: #eef2ff;
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -154,6 +156,7 @@ code, .mono {
 .mark--mapwand { --mark-color: var(--mapwand); }
 .mark--chatwand { --mark-color: var(--chatwand); }
 .mark--pastesentinel { --mark-color: var(--pastesentinel); }
+.mark--vehicle-price { --mark-color: var(--vehicle-price); }
 
 /* -------------------------------------------------------------------------
    Tick-rule - a ruler/gauge divider used site-wide instead of a plain

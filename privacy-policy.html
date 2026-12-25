@@ -35,7 +35,7 @@
 
   <div class="legal-body">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: 7 June 2026 &middot; Last updated: 22 December 2026</p>
+    <p class="meta">Effective date: 7 June 2026 &middot; Last updated: 25 December 2026</p>
 
     <p>This Privacy Policy explains how the browser extensions published by <strong>Wisplo</strong> ("Wisplo", "we", "us") handle information. Wisplo is operated by <strong>Sanjaya Thilakabandara, trading as Wisplo</strong>, based in Sweden. You can contact us at <strong>wisplo.support@gmail.com</strong>.</p>
 
@@ -45,6 +45,7 @@
       <li><span class="mark mark--mapwand">Mapwand</span> - bulk-delete your own Google Maps reviews.</li>
       <li><span class="mark mark--chatwand">Chatwand</span> - quick replies and canned responses for LinkedIn, WhatsApp, Slack, X and other chat apps.</li>
       <li><span class="mark mark--pastesentinel">PasteSentinel</span> - warns you before pasting an API key, token or other secret into ChatGPT, Claude, Gemini and other AI chat sites.</li>
+      <li><span class="mark mark--vehicle-price">Vehicle Price</span> - price, year and mileage on vehicle ads on Riyasewana and ikman, and your own shortlist.</li>
     </ul>
 
     <div class="box">
@@ -173,6 +174,50 @@
           <li>Content-script access on <code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code>, <code>gemini.google.com</code>, <code>perplexity.ai</code>, <code>www.perplexity.ai</code>, <code>copilot.microsoft.com</code>, <code>chat.mistral.ai</code>, <code>poe.com</code> and <code>chat.deepseek.com</code> - so the extension can watch for a paste into the chat box on those sites and show its warning dialog. No other sites are touched.</li>
         </ul>
         <p>PasteSentinel requests no <code>host_permissions</code> and makes no network requests of any kind - there is nothing for it to call.</p>
+      </div>
+    </details>
+
+    <details class="product-detail" id="vehicle-price" style="--detail-accent: var(--vehicle-price);">
+      <summary><span class="mark mark--vehicle-price">Vehicle Price</span></summary>
+      <div class="a">
+        <h4>Single purpose</h4>
+        <p>Vehicle Price shows the price, year and mileage of vehicle ads on Riyasewana and ikman with plain checks, and keeps your shortlist.</p>
+
+        <h4>Information handled</h4>
+        <ul>
+          <li><strong>Shortlist</strong> - for each ad you star: the ad number and address, the site and language, its title (up to 80 characters), town (up to 40), year, km, vehicle type, the price when you starred it, the latest price seen and earlier prices with dates, when you starred it, the address of the ad's main photo, your own note (up to 500 characters), your rank and marker if you set them, and the day the ad's own page said it was no longer available (and when the comparison tab told you, so it says so once). From the ad's page (opened by you or loaded by the daily check): when it was first posted (ikman) or last renewed (Riyasewana), its condition, the number of owners the ad states, short codes for extras it mentions, ikman's edition name, and when the daily check last loaded it. Up to 5 ads free, 500 with Pro.</li>
+          <li><strong>Ad memory</strong> (on by default, free and Pro) - for each ad you have seen: the ad number, a match key made from the site, the lower-case title, year and km (up to 120 characters), a make-model-year key, when you first and last saw it, up to 10 prices, the km, the ad's link name on Riyasewana or its language on ikman, its condition when the ikman list says it, a mark if the price may not be the full price, and a mark if you saw it as a paid placement. Used to compare a price with similar ads you saw and link to them, to spot the same vehicle under another ad number, and for Pro price changes and "First seen". Up to 5,000 ads. Ads you open or scroll past yourself, including the similar ads an ad's page shows under it, and the ads on the pages the daily check loads for your starred ads. Switching off "Remember ads I see, on this computer" or "Forget them" deletes it.</li>
+          <li><strong>Market summaries</strong> - made from the ad memory: for each month (up to 36) and each week (up to 26), and each make, model and year with 2 or more ads seen on sale, the number of ads and three prices (typical and the middle half); for each week, how many vehicles seen before lowered their price, and the total number of ads ikman's list of each popular model said it had. No ad numbers, titles, addresses or seller details. Deleted with the ad memory.</li>
+          <li><strong>Exchange rates</strong> (Pro) - for each currency you chose, the last rate taken from the exchange-rate feed and when.</li>
+          <li><strong>Page tools</strong> (Pro) - your sort order, filters and hide options.</li>
+          <li><strong>Checks</strong> - when the daily check last ran, which starred models' lists it loaded in the last 8 days and how many ads each site gave (or that it refused), the newest Riyasewana ad number seen with its time, to estimate when older Riyasewana ads were posted, and when the weekly market read last read each popular model.</li>
+          <li><strong>Settings</strong> - which of Riyasewana and ikman Vehicle Price works on (both unless you switch one off), the ad memory switch, the daily check switch, the weekly market read switch, the look you chose (theme and colour), the language you picked (English or Sinhala), and for Pro the notifications switch, the currency you chose with its rate (typed by you or taken from the feed), and your loan or lease terms.</li>
+          <li><strong>Price alerts</strong> (Pro) - numbers of starred ads whose price changed since you last opened the shortlist, for the toolbar number.</li>
+          <li><strong>License key</strong> - if you subscribe to Pro, your license key, when you activated it, when it was last checked, and when Dodo last said your subscription was not paid (Pro is paused until it is).</li>
+          <li><strong>Rating-prompt state</strong> - whether you rated Vehicle Price or clicked "Not now", and until when to wait before asking again.</li>
+        </ul>
+        <p>Vehicle Price's in-page component runs on riyasewana.com and ikman.lk. It reads the title, price, year, mileage, town, type and ad address shown on vehicle ads in the page you are viewing, works out its checks on the spot, and adds them to the page. On an ad's own page it also reads the condition, the date shown and the description, the description only to find the number of owners stated and extras mentioned (the description itself is not kept). It does not read or store seller names or phone numbers; for an ad you star it keeps the address of its main photo (never the image). It never clicks anything, never signs in, never reads your account or messages, and never sends page content anywhere.</p>
+        <p><strong>Pages loaded from the two sites.</strong> Unless you switch them off in the popup, Vehicle Price loads from <code>riyasewana.com</code> and <code>ikman.lk</code> only: once a week, the first page of the list of each of 12 popular models (for the market report; "Follow the market once a week"); and ("Check my starred ads once a day"): each starred ad's own page about once a day (and once when you star it from a list), and the list of a starred ad's model and year on each site, at most once a day while fewer than 5 similar ads were seen and then once a week for its market trend (this needs the ad memory on). One page at a time, at least 2.5 seconds apart, without your cookies; the sites see a visitor who is not signed in, from your IP address. The pages are read on your computer and nothing from them is sent anywhere. With Pro, Chrome shows a notification when the check finds a starred ad's new price or finds it taken down; you can switch that off.</p>
+        <p>On the comparison tab, Chrome loads each starred ad's photo from the site's own image server (<code>i.ikman-st.com</code> or <code>riyasewana.com</code>), with no referrer and no data from Vehicle Price. That server sees your IP address and which photo was asked for, as when you view the ad.</p>
+        <p><strong>Share list.</strong> The comparison tab's "Share list" button hands a plain-text list (each ad's title, price, year, mileage, town and link, without your notes or markers) to your device's own share menu, or copies it for you to paste. Where it goes is your choice in that menu; Vehicle Price sends nothing itself.</p>
+
+        <h4>Where it's stored</h4>
+        <p>Everything above is stored using Chrome's <code>storage.local</code> on your device only. Nothing is synced across devices, and uninstalling Vehicle Price deletes all of it.</p>
+        <p><strong>Exchange rates (Pro).</strong> When you choose a currency other than rupees, Vehicle Price asks the public rate feed <code>open.er-api.com</code> (or, if that fails, <code>cdn.jsdelivr.net</code>) for that currency's rate in rupees, about once a day while it is chosen. The request carries only the currency code (for example GBP), no cookies and nothing about you or the ads; the feed sees your IP address. If you type your own rate, it stops asking.</p>
+
+        <h4>Shared with</h4>
+        <p>Only Dodo Payments, our payment processor (the photo and page requests above go to the two sites themselves, and the rate request only carries a currency code; neither carries anything about you): when you activate a Pro license key, and at most once a day after (once an hour while Pro is paused for an unpaid subscription), the key is sent to <code>live.dodopayments.com</code> to check it is valid. Dodo sees the key and your IP address. Nothing else leaves your computer. No ads, analytics or tracking. If a future version changes how data is handled, this policy is updated before it ships.</p>
+
+        <h4>Permissions and why</h4>
+        <ul>
+          <li><code>storage</code> - to save the shortlist, ad memory, settings and license listed above.</li>
+          <li><code>alarms</code> - to run the daily check of starred ads and the weekly market read (about once an hour; each page at most about once a day, each popular model once a week), and to take the day's exchange rate for Pro.</li>
+          <li><code>notifications</code> - to tell Pro users when a starred ad's price changes or it is taken down.</li>
+          <li><code>offscreen</code> - an invisible page of the extension reads the pages the daily check loads, then closes.</li>
+          <li>Access to riyasewana.com and ikman.lk - so the in-page script can read each vehicle ad's price, year and mileage and show the checks, and so the daily check can load starred ads' pages and their model's lists. Whole site because ikman changes pages without reloading.</li>
+          <li>Host access to <code>live.dodopayments.com</code> - to validate your Pro license key with our payment processor.</li>
+        </ul>
+        <p>Vehicle Price is for use with Riyasewana™ and ikman™ and is not affiliated with either. Riyasewana is a trademark of Riyasewana Lanka (Pvt) Ltd; ikman is a trademark of Saltside Technologies AB.</p>
       </div>
     </details>
 
